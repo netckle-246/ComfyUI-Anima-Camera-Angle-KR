@@ -12,7 +12,7 @@ app.registerExtension({
         nodeType.prototype.onNodeCreated = function () {
             const r = origOnNodeCreated?.apply(this, arguments);
             // 修正标签显示
-            const labels = { extreme_type: "极限角度", extreme_weight: "极限权重" };
+            const labels = { extreme_type: "극단적 앵글", extreme_weight: "극단적 앵글 가중치" };
             for (const w of this.widgets || []) {
                 if (labels[w.name]) w.label = labels[w.name];
             }

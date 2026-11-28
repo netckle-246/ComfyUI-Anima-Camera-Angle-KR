@@ -27,35 +27,35 @@ class CameraWeightConfigNode:
             "required": {
                 "azimuth_weight": ("FLOAT", {
                     "default": 10.0, "min": 0.1, "max": 50.0, "step": 0.1,
-                    "label": "方位权重（整体）",
+                    "label": "방위각 가중치",
                 }),
                 "weight_max": ("FLOAT", {
                     "default": 10.0, "min": 1.0, "max": 50.0, "step": 0.1,
-                    "label": "权重最大值（钳制上限）",
+                    "label": "가중치 상한",
                 }),
                 "extra_master": ("FLOAT", {
                     "default": 1.0, "min": 0.0, "max": 20.0, "step": 0.1,
-                    "label": "额外权重总控",
+                    "label": "추가 가중치 전체 배율",
                 }),
                 "elevation_extra": ("FLOAT", {
                     "default": 10.0, "min": -10.0, "max": 50.0, "step": 0.1,
-                    "label": "高度额外权重",
+                    "label": "높이 추가 가중치",
                 }),
                 "distance_extra": ("FLOAT", {
                     "default": 0.0, "min": -10.0, "max": 50.0, "step": 0.1,
-                    "label": "距离额外权重",
+                    "label": "거리 추가 가중치",
                 }),
                 "tilt_extra": ("FLOAT", {
                     "default": 0.0, "min": -10.0, "max": 50.0, "step": 0.1,
-                    "label": "倾斜额外权重",
+                    "label": "기울기 추가 가중치",
                 }),
                 "azimuth_deadzone": ("FLOAT", {
                     "default": 0.2, "min": 0.0, "max": 0.9, "step": 0.01,
-                    "label": "方位死区比例",
+                    "label": "방위각 데드존 비율",
                 }),
                 "tilt_deadzone": ("FLOAT", {
                     "default": 0.15, "min": 0.0, "max": 0.9, "step": 0.01,
-                    "label": "倾斜死区",
+                    "label": "기울기 데드존",
                 }),
             },
         }
@@ -63,8 +63,8 @@ class CameraWeightConfigNode:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("weight_config",)
     FUNCTION = "execute"
-    CATEGORY = "Anima/相机"
-    DESCRIPTION = "配置相机姿态权重和死区参数，输出 JSON 字符串接至 Anima 相机控制节点的可选输入"
+    CATEGORY = "Anima/카메라"
+    DESCRIPTION = "配置相机姿态权重和死区参数，输出 JSON 字符串接至 Anima 카메라 제어节点的可选输入"
 
     def execute(self, azimuth_weight, weight_max, extra_master,
                 elevation_extra, distance_extra, tilt_extra,
@@ -95,5 +95,5 @@ NODE_CLASS_MAPPINGS = {
     "CameraWeightConfigNode": CameraWeightConfigNode,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "CameraWeightConfigNode": "Anima 相机权重配置",
+    "CameraWeightConfigNode": "Anima 카메라 가중치 설정",
 }

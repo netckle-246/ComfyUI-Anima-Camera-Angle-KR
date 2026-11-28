@@ -72,9 +72,9 @@ class CameraAngleNode:
         }
 
     RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("相机提示词",)
+    RETURN_NAMES = ("카메라 프롬프트",)
     FUNCTION = "execute"
-    CATEGORY = "Anima/相机"
+    CATEGORY = "Anima/카메라"
 
     @staticmethod
     def _fmt_weight(w):
@@ -226,4 +226,4 @@ class CameraAngleNode:
 
 
 NODE_CLASS_MAPPINGS = {"CameraAngleNode": CameraAngleNode}
-NODE_DISPLAY_NAME_MAPPINGS = {"CameraAngleNode": "Anima 相机控制"}
+NODE_DISPLAY_NAME_MAPPINGS = {"CameraAngleNode": "Anima 카메라 제어"}

@@ -7,7 +7,7 @@ import json
 
 
 class CameraTagConfigNode:
-    """自定义提示词标签配置节点，输出 JSON 接入主相机节点"""
+    """自定义提示词태그配置节点，输出 JSON 接入主相机节点"""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -16,77 +16,77 @@ class CameraTagConfigNode:
                 "tag_front": ("STRING", {
                     "default": "from front",
                     "multiline": False,
-                    "label": "前方 (Front)",
+                    "label": "정면 (Front)",
                 }),
                 "tag_back": ("STRING", {
                     "default": "from behind",
                     "multiline": False,
-                    "label": "后方 (Back)",
+                    "label": "후면 (Back)",
                 }),
                 "tag_left": ("STRING", {
                     "default": "facing right",
                     "multiline": False,
-                    "label": "左侧 (Left)",
+                    "label": "왼쪽 (Left)",
                 }),
                 "tag_right": ("STRING", {
                     "default": "facing left",
                     "multiline": False,
-                    "label": "右侧 (Right)",
+                    "label": "오른쪽 (Right)",
                 }),
                 "tag_bird": ("STRING", {
                     "default": "bird's-eye view",
                     "multiline": False,
-                    "label": "鸟瞰 (Bird)",
+                    "label": "버드아이 뷰 (Bird)",
                 }),
                 "tag_high": ("STRING", {
                     "default": "high angle",
                     "multiline": False,
-                    "label": "俯视 (High)",
+                    "label": "하이 앵글 (High)",
                 }),
                 "tag_eye": ("STRING", {
                     "default": "eye-level",
                     "multiline": False,
-                    "label": "平视 (Eye)",
+                    "label": "아이 레벨 (Eye)",
                 }),
                 "tag_low": ("STRING", {
                     "default": "low angle",
                     "multiline": False,
-                    "label": "仰视 (Low)",
+                    "label": "로우 앵글 (Low)",
                 }),
                 "tag_worm": ("STRING", {
                     "default": "worm's-eye view",
                     "multiline": False,
-                    "label": "虫瞰 (Worm)",
+                    "label": "웜아이 뷰 (Worm)",
                 }),
                 "tag_ecu": ("STRING", {
                     "default": "extreme close-up",
                     "multiline": False,
-                    "label": "特写 (ECU)",
+                    "label": "익스트림 클로즈업 (ECU)",
                 }),
                 "tag_cu": ("STRING", {
                     "default": "close-up",
                     "multiline": False,
-                    "label": "近景 (CU)",
+                    "label": "클로즈업 (CU)",
                 }),
                 "tag_medium": ("STRING", {
                     "default": "medium shot",
                     "multiline": False,
-                    "label": "中景 (Medium)",
+                    "label": "미디엄 숏 (Medium)",
                 }),
                 "tag_full": ("STRING", {
                     "default": "full body",
                     "multiline": False,
-                    "label": "全身 (Full)",
+                    "label": "풀 숏 (Full)",
                 }),
                 "tag_wide": ("STRING", {
                     "default": "wide shot",
                     "multiline": False,
-                    "label": "远景 (Wide)",
+                    "label": "와이드 숏 (Wide)",
                 }),
                 "tag_dutch": ("STRING", {
                     "default": "dutch angle",
                     "multiline": False,
-                    "label": "倾斜 (Dutch)",
+                    "label": "기울기 (Dutch)",
                 }),
             },
         }
@@ -94,8 +94,8 @@ class CameraTagConfigNode:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("tag_config",)
     FUNCTION = "execute"
-    CATEGORY = "Anima/相机"
-    DESCRIPTION = "自定义相机各方向/高度/距离/倾斜的提示词标签，输出 JSON 接至 Anima 相机控制节点"
+    CATEGORY = "Anima/카메라"
+    DESCRIPTION = "카메라의 방향, 높이, 거리, 기울기 태그를 설정하고 Anima 카메라 제어 노드에 연결할 JSON을 출력합니다."
 
     def execute(self, tag_front, tag_back, tag_left, tag_right,
                 tag_bird, tag_high, tag_eye, tag_low, tag_worm,
@@ -139,5 +139,5 @@ NODE_CLASS_MAPPINGS = {
     "CameraTagConfigNode": CameraTagConfigNode,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "CameraTagConfigNode": "Anima 相机标签配置",
+    "CameraTagConfigNode": "Anima 카메라 태그 설정",
 }

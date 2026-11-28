@@ -9,18 +9,18 @@ import { app } from "../../scripts/app.js";
 // 0. 配置节点标签中文化
 // ============================================================
 const LABEL_MAP = {
-  azimuth_weight: "方位权重", weight_max: "权重上限", extra_master: "总控乘数",
-  elevation_extra: "高度额外", distance_extra: "距离额外", tilt_extra: "倾斜额外",
-  azimuth_deadzone: "方位死区", tilt_deadzone: "倾斜死区",
-  tag_front: "前方", tag_back: "后方", tag_left: "左侧", tag_right: "右侧",
-  tag_bird: "极限俯视", tag_high: "俯视", tag_eye: "平视", tag_low: "仰视", tag_worm: "极限仰视",
-  tag_ecu: "特写", tag_cu: "近景", tag_medium: "中景", tag_full: "全身", tag_wide: "远景",
-  tag_dutch: "倾斜",
-  lens_enabled: "启用镜头", lens_value: "镜头/焦距",
-  dof_enabled: "启用景深", dof_value: "景深文案", dof_weight: "景深权重",
-  movement_enabled: "启用运镜", movement_value: "运镜文案",
-  composition_enabled: "启用构图", composition_value: "构图文案",
-  style_enabled: "启用风格", style_value: "风格文案",
+  azimuth_weight: "방위각 가중치", weight_max: "가중치 상한", extra_master: "전체 배율",
+  elevation_extra: "높이 추가 가중치", distance_extra: "거리 추가 가중치", tilt_extra: "기울기 추가 가중치",
+  azimuth_deadzone: "방위각 데드존", tilt_deadzone: "기울기 데드존",
+  tag_front: "정면", tag_back: "후면", tag_left: "왼쪽", tag_right: "오른쪽",
+  tag_bird: "극단적 하이 앵글", tag_high: "하이 앵글", tag_eye: "아이 레벨", tag_low: "로우 앵글", tag_worm: "극단적 로우 앵글",
+  tag_ecu: "익스트림 클로즈업", tag_cu: "클로즈업", tag_medium: "미디엄 숏", tag_full: "풀 숏", tag_wide: "와이드 숏",
+  tag_dutch: "기울기",
+  lens_enabled: "렌즈 사용", lens_value: "렌즈/초점 거리",
+  dof_enabled: "피사계 심도 사용", dof_value: "피사계 심도 프롬프트", dof_weight: "피사계 심도 가중치",
+  movement_enabled: "카메라 움직임 사용", movement_value: "카메라 움직임 프롬프트",
+  composition_enabled: "구도 사용", composition_value: "구도 프롬프트",
+  style_enabled: "스타일 사용", style_value: "스타일 프롬프트",
 };
 
 // ============================================================
@@ -174,7 +174,7 @@ app.registerExtension({
       const wrap = document.createElement("div"); wrap.className = "an3-cw"; container.prepend(wrap);
       wrap.appendChild(renderer.domElement);
       const ol = document.createElement("div"); ol.className = "an3-ol";
-      ol.innerHTML = '<span class="h">拖拽</span><div class="i"><div class="d">正面 · 0°</div><div class="r" style="color:#c792ea;font-family:monospace"></div></div>';
+      ol.innerHTML = '<span class="h">드래그</span><div class="i"><div class="d">정면 · 0°</div><div class="r" style="color:#c792ea;font-family:monospace"></div></div>';
       wrap.appendChild(ol);
       const hHint = ol.querySelector(".h"), hDir = ol.querySelector(".d"), hRoll = ol.querySelector(".r");
 
@@ -381,8 +381,8 @@ app.registerExtension({
         distTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(CENTER.clone(), camCone.position.clone()), 1, 0.025, 8, false), new THREE.MeshBasicMaterial({ color: 0xFFB800, transparent: true, opacity: 0.8 }));
         scene.add(distTube);
         const ad = S.px * 180;
-        hDir.textContent = Math.abs(S.px) > 0.85 ? "背面 · 180°" : S.px < -0.05 ? "左 " + Math.abs(ad).toFixed(0) + "°" : S.px > 0.05 ? "右 " + ad.toFixed(0) + "°" : "正面 · 0°";
-        hRoll.textContent = S.rv > 0 ? "倾斜: " + (S.rv * 10).toFixed(2) : "";
+        hDir.textContent = Math.abs(S.px) > 0.85 ? "후면 · 180°" : S.px < -0.05 ? "왼쪽 " + Math.abs(ad).toFixed(0) + "°" : S.px > 0.05 ? "오른쪽 " + ad.toFixed(0) + "°" : "정면 · 0°";
+        hRoll.textContent = S.rv > 0 ? "기울기: " + (S.rv * 10).toFixed(2) : "";
         if (previewEl) previewEl.value = computePrompt(S.px, S.py, S.pz, S.rv, S.cfg);
       }
 
@@ -449,16 +449,16 @@ app.registerExtension({
 
       // ---- 按钮行 ----
       const bRow = document.createElement("div"); bRow.className = "btn-r"; container.appendChild(bRow);
-      const rst = document.createElement("button"); rst.textContent = "归位";
+      const rst = document.createElement("button"); rst.textContent = "시점 초기화";
       rst.onclick = () => { S.azimuth = 0; S.elevation = 15; S.dist = 5.5; S.px = S.py = S.pz = S.rv = 0; syncN(); };
       bRow.appendChild(rst);
       // ---- 标签编辑按钮 ----
-      const tagBtn = document.createElement("button"); tagBtn.textContent = "标签";
+      const tagBtn = document.createElement("button"); tagBtn.textContent = "태그";
       const TAG_PANEL_H = 620;
       tagBtn.onclick = function () {
         const show = tagPanel.style.display === "none";
         tagPanel.style.display = show ? "block" : "none";
-        this.textContent = show ? "收起标签" : "标签";
+        this.textContent = show ? "태그 접기" : "태그";
         node.setSize([node.size[0], Math.max(580, node.size[1] + (show ? TAG_PANEL_H : -TAG_PANEL_H))]);
         if (node.graph) node.graph.setDirtyCanvas(true, true);
       };
@@ -470,26 +470,26 @@ app.registerExtension({
       container.appendChild(tagPanel);
 
       const tagFields = [
-        ["方位", [
-          ["前方", "azimuth > directions > front > tag", "from front"],
-          ["后方", "azimuth > directions > back > tag", "from behind"],
-          ["左侧", "azimuth > directions > left > tag", "facing right"],
-          ["右侧", "azimuth > directions > right > tag", "facing left"],
+        ["방위각", [
+          ["정면", "azimuth > directions > front > tag", "from front"],
+          ["후면", "azimuth > directions > back > tag", "from behind"],
+          ["왼쪽", "azimuth > directions > left > tag", "facing right"],
+          ["오른쪽", "azimuth > directions > right > tag", "facing left"],
         ]],
-        ["高度", [
-          ["俯视", "elevation > categories > high > tag", "high angle"],
-          ["平视", "elevation > categories > eye > tag", "eye-level"],
-          ["仰视", "elevation > categories > low > tag", "low angle"],
+        ["높이", [
+          ["하이 앵글", "elevation > categories > high > tag", "high angle"],
+          ["아이 레벨", "elevation > categories > eye > tag", "eye-level"],
+          ["로우 앵글", "elevation > categories > low > tag", "low angle"],
         ]],
-        ["距离", [
-          ["特写", "distance > categories > ecu > tag", "extreme close-up"],
-          ["近景", "distance > categories > cu > tag", "close-up"],
-          ["中景", "distance > categories > medium > tag", "medium shot"],
-          ["牛仔", "distance > categories > cowboy_shot > tag", "cowboy shot"],
-          ["全身", "distance > categories > full > tag", "full body"],
-          ["远景", "distance > categories > wide > tag", "wide shot"],
+        ["거리", [
+          ["익스트림 클로즈업", "distance > categories > ecu > tag", "extreme close-up"],
+          ["클로즈업", "distance > categories > cu > tag", "close-up"],
+          ["미디엄 숏", "distance > categories > medium > tag", "medium shot"],
+          ["카우보이 숏", "distance > categories > cowboy_shot > tag", "cowboy shot"],
+          ["풀 숏", "distance > categories > full > tag", "full body"],
+          ["와이드 숏", "distance > categories > wide > tag", "wide shot"],
         ]],
-        ["倾斜", [["倾斜", "tilt > dutch_tag", "dutch angle"]]],
+        ["기울기", [["기울기", "tilt > dutch_tag", "dutch angle"]]],
       ];
       tagFields.forEach(([group, fields]) => {
         const gl = document.createElement("div"); gl.style.cssText = "font-size:10px;color:#667eea;margin:6px 0 2px 0;font-weight:bold"; gl.textContent = group; tagPanel.appendChild(gl);
@@ -514,9 +514,9 @@ app.registerExtension({
       // ---- 参数控制分组（BSK 风格） ----
       (function buildCtrlPanel() {
         const gl = document.createElement("div"); gl.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin:10px 0 2px 0";
-        const glT = document.createElement("span"); glT.style.cssText = "font-size:10px;color:#e67e22;font-weight:bold"; glT.textContent = "参数控制"; gl.appendChild(glT);
+        const glT = document.createElement("span"); glT.style.cssText = "font-size:10px;color:#e67e22;font-weight:bold"; glT.textContent = "매개변수 설정"; gl.appendChild(glT);
         const rstBtn = document.createElement("button"); rstBtn.textContent = "↺"; rstBtn.style.cssText = "font-size:10px;background:none;border:1px solid #555;color:#e67e22;border-radius:3px;cursor:pointer;padding:0 5px";
-        rstBtn.title = "复位参数控制";
+        rstBtn.title = "매개변수 초기화";
         rstBtn.onclick = function () {
           TAGS.xy_mult_enabled = true; TAGS.xy_mult = 10;
           TAGS.extra_master = 1;
@@ -551,7 +551,7 @@ app.registerExtension({
         tagPanel.appendChild(gl);
         // XY 乘数覆盖
         const rowXy = document.createElement("div"); rowXy.style.cssText = "display:flex;align-items:center;gap:6px;margin:2px 0";
-        const lblXy = document.createElement("span"); lblXy.textContent = "XY乘数"; lblXy.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; rowXy.appendChild(lblXy);
+        const lblXy = document.createElement("span"); lblXy.textContent = "XY 배율"; lblXy.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; rowXy.appendChild(lblXy);
         const slXy = document.createElement("input"); slXy.type = "range"; slXy.min = 1; slXy.max = 20; slXy.step = 0.1;
         slXy.value = TAGS.xy_mult ?? 10;
         slXy.oninput = function () { TAGS.xy_mult = parseFloat(this.value); svXy.textContent = this.value; syncTagsToWidget(); };
@@ -564,7 +564,7 @@ app.registerExtension({
         tagPanel.appendChild(rowXy);
         // 额外权重总控
         const rowEm = document.createElement("div"); rowEm.style.cssText = "display:flex;align-items:center;gap:6px;margin:2px 0";
-        const lblEm = document.createElement("span"); lblEm.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; lblEm.textContent = "总控乘数"; rowEm.appendChild(lblEm);
+        const lblEm = document.createElement("span"); lblEm.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; lblEm.textContent = "전체 배율"; rowEm.appendChild(lblEm);
         const slEm = document.createElement("input"); slEm.type = "range"; slEm.min = 0.1; slEm.max = 10; slEm.step = 0.1;
         slEm.value = TAGS.extra_master ?? 1;
         const svEm = document.createElement("span"); svEm.style.cssText = "width:28px;text-align:right;font-size:9px;color:rgba(255,255,255,0.5);font-family:monospace"; svEm.textContent = slEm.value;
@@ -572,15 +572,15 @@ app.registerExtension({
         rowEm.appendChild(slEm); rowEm.appendChild(svEm); tagPanel.appendChild(rowEm);
 
         const ctrlKeys = [
-          { axis: "azimuth", label: "方位", hasExtra: true, extraRange: [-10, 10] },
-          { axis: "elevation", label: "高度", hasExtra: true, extraRange: [-10, 10] },
-          { axis: "distance", label: "距离", hasExtra: true, extraRange: [-10, 10] },
-          { axis: "tilt", label: "倾斜", hasExtra: true, extraRange: [-10, 10] },
+          { axis: "azimuth", label: "방위각", hasExtra: true, extraRange: [-10, 10] },
+          { axis: "elevation", label: "높이", hasExtra: true, extraRange: [-10, 10] },
+          { axis: "distance", label: "거리", hasExtra: true, extraRange: [-10, 10] },
+          { axis: "tilt", label: "기울기", hasExtra: true, extraRange: [-10, 10] },
         ];
         ctrlKeys.forEach(({ axis, label, hasExtra, extraRange }) => {
           if (hasExtra) {
             const rowEx = document.createElement("div"); rowEx.style.cssText = "display:flex;align-items:center;gap:6px;margin:2px 0";
-            const lblEx = document.createElement("span"); lblEx.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; lblEx.textContent = label + "额外"; rowEx.appendChild(lblEx);
+            const lblEx = document.createElement("span"); lblEx.style.cssText = "width:60px;font-size:9px;color:rgba(255,255,255,0.6)"; lblEx.textContent = label + " 추가 가중치"; rowEx.appendChild(lblEx);
             const sl = document.createElement("input"); sl.type = "range"; sl.min = extraRange[0]; sl.max = extraRange[1]; sl.step = 0.5;
             sl.value = TAGS[axis]?.extra ?? 0;
             const sv = document.createElement("span"); sv.style.cssText = "width:28px;text-align:right;font-size:9px;color:rgba(255,255,255,0.5);font-family:monospace"; sv.textContent = sl.value;

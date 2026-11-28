@@ -390,7 +390,7 @@
         }
       },
       "widgets_values": [
-        "无",
+        "없음",
         10,
         false,
         "85mm lens",
@@ -1246,7 +1246,7 @@
       ],
       "outputs": [
         {
-          "name": "相机提示词",
+          "name": "카메라 프롬프트",
           "type": "STRING",
           "links": [
             137,
